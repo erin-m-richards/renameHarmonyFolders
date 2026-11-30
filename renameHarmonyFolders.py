@@ -18,6 +18,9 @@ def main():
         print("\nNote: The selection window may be hidden behind other windows.\n")
         print("\tSelect the 'hs' folder that contains your exported data.\n")
         hsFolder = filedialog.askdirectory(title="Select the 'hs' folder that contains your exported data.")
+        if hsFolder == "":
+            print("No 'hs' folder selected. Aborting program...")
+            sys.exit(1)
 
         # Make the start of the final data list.
         dataList = pd.DataFrame(columns=['FilePath', 'GUID', 'OrigPlateName', 'Time', 'NewPlateName'])
@@ -135,6 +138,9 @@ def main():
         print("\nNote: The selection window may be hidden behind other windows.\n")
         print("\tSelect the .csv file with the platenames.\n")
         plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.")
+        if plateNames == "":
+            print(f"No .csv file selected. Using the default output file from the previous step...")
+            plateNames = path.join(hsFolder, outputPlateNames)
 
         # Read the CSV file containing the plate names and file paths.
         newData = pd.read_csv(plateNames, na_values=['', 'NaN', 'nan', 'None'], keep_default_na=True)
@@ -167,12 +173,14 @@ def main():
             global renameChoice
             renameChoice = "cancel"
             root.quit()
+            print("No choice selected. Exiting program...")
+            sys.exit(2)
         def on_closing():
             global renameChoice
             renameChoice = "cancel"
             root.quit()
-            root.destroy()
-            sys.exit()
+            print("No choice selected. Exiting program...")
+            sys.exit(2)
             
         renameButton = tk.Button(root, text="Rename", command=on_click, bg="#FFFFBF")
         copyButton = tk.Button(root, text="Copy", command=on_click2, bg="#D2E9B4")
