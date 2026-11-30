@@ -37,12 +37,18 @@ ______________________________________________________________________________
 ## Installation and Running instructions (.exe application)
 1. (Install) Download fixHarmonyFolders.exe or install the latest "App_" Release to your computer.
 2. (Run) Double-click the fixHarmonyFolders.exe application. A Terminal will open.
+
 &emsp;&emsp;&emsp; Note: It may take up to 20 seconds between the Terminal opening and the application running.
+
 3. (Run) A pop-up window will appear asking you to select the 'hs' archive folder that contains your exported images.
 4. (Run) A .csv output file is generated, matching each folder GUID to the user-given platenames in the .xml file. If desired, make changes to the 'NewPlateName" column of this .csv and save it BEFORE the next step.
+
 &emsp;&emsp;&emsp; The location and name of the output file is given in the Terminal as a printed message.
+
 5. (Run) A pop-up window will appear with a choice between renaming the folders in place (Rename) or renaming copies of the folders (Copy).
 6. (Run) Any issues with folders will appear in the Terminal as a printed message. Otherwise, a printed message in the Terminal will tell you that all folders were processed successfully.
 7. (Run) A .txt output file is generated with the details of the run (including folder names before and after the run).
+
 &emsp;&emsp;&emsp; The location and name of the output file is given in the Terminal as a printed message.
-(Run) Close the Terminal by clicking on the Terminal and pressing Enter.
+
+8. (Run) Close the Terminal by clicking on the Terminal and pressing Enter.
