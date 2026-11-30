@@ -32,7 +32,7 @@ def main():
 
         print("Gathering platenames from metadata...")
         # Save printed details to a .txt file for investigation later.
-        outputFile = "RenamePhenixFolders_output_" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".txt"
+        outputFile = "RenameHarmonyFolders_output_" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".txt"
         sys.stdout = open(path.join(hsFolder, outputFile), 'w', encoding='utf-8')
         print("Gathering platename metadata from:")
 
@@ -115,7 +115,7 @@ def main():
                     dataList.at[(uNameIdx)[0], 'NewPlateName'] = f"{uName}"
 
         # Generate output file name to show how the names will change.
-        outputPlateNames = "RenamePhenixFolders_output_" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".csv"
+        outputPlateNames = "RenameHarmonyFolders_output_" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".csv"
         # Save the output file with old and new plate names that will become the folder names.
         dataList.to_csv(path.join(hsFolder, outputPlateNames), index=False)
 
@@ -269,6 +269,8 @@ def main():
             print("\tAll folders were renamed successfully.")
 
         print(f"\tDetails saved to {Path(path.join(hsFolder, outputFile)).resolve()}.")
+
+        sys.exit(0)
 
     finally:
         input("\nPress Enter to close this window...\n")
