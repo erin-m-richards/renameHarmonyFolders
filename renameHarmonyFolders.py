@@ -3,6 +3,7 @@ from os import listdir, path, rename, mkdir
 import tkinter as tk
 from tkinter import filedialog
 import pandas as pd
+import numpy as np
 from datetime import datetime
 from shutil import copytree
 from pathlib import Path
@@ -136,9 +137,9 @@ def main():
         plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.")
 
         # Read the CSV file containing the plate names and file paths.
-        dataList = pd.read_csv(plateNames, na_values=['', 'NaN', 'nan', 'None'], keep_default_na=True)
-        dataList = dataList.replace('', None)
-        dataList = dataList.where(pd.notnull(dataList), None)
+        newData = pd.read_csv(plateNames, na_values=['', 'NaN', 'nan', 'None'], keep_default_na=True)
+        # Replace any NaN values with None for later.
+        newData = newData.replace({np.nan: None})
 
         # Build a GUI and allow user to specify whether they want to rename the folder directly or copy and rename the folder.
         root = tk.Tk()
@@ -201,13 +202,18 @@ def main():
         else:
             print("Exiting program without renaming folders.")
 
-        print(dataList)
-
         # Get the old and new folder paths.
-        for folder in dataList.itertuples(index=False): # For each folder in the set...
-            print(f"Folder: {folder}")
+        for folder in newData.itertuples(index=False): # For each folder in the set...
             if folder.NewPlateName is None: # If the user did not input a new platename for this folder...
-                print(f"\tSkipping folder {folder} because no new platename was provided.")
+                # Get the xml file path from the .csv file.
+                xmlPath = folder.FilePath
+                # Get the old folder path from the xml file path.
+                oldFolder = xmlPath.split('\\')[:-1]
+                oldFolderName = "\\".join(oldFolder)
+                # Get the absolute paths for the old and new folders and fix any weirdness.
+                OFNpath = Path(oldFolderName).resolve()
+                print(f"\tSkipping folder {OFNpath} because no new platename was provided.")
+                errorList.append(OFNpath)
             else:
                 # Get the xml file path from the .csv file.
                 xmlPath = folder.FilePath
@@ -248,9 +254,9 @@ def main():
         print(f"\nFinished processing folders in {Path(hsFolder).resolve()}.\n")
 
         if len(errorList) > 0:
-            print("\tThe following folders could not be renamed because a folder with that name already exists in the directory:")
+            print("\tThe following folders could not be renamed because a folder with that name already exists in the directory or no new name was available/provided:")
             for folder in errorList:
-                print(f"\t{folder}")
+                print(f"\t\t{folder}")
         else:
             print("\tAll folders were renamed successfully.")
 
