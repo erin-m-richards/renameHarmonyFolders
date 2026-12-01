@@ -1,7 +1,7 @@
 # renameHarmonyFolders
 When using 'Write Archive' to export images from the Revvity Opera Phenix and Harmony 5.2/5.3, TIFs export in folders with GUID names rather than with user-given platenames.
 
-<img width="405" height="471" alt="Screenshot 2026-11-24 123419" src="https://github.com/user-attachments/assets/4182d5ba-05ac-4639-9aef-2d2a0645b9e3" />
+<img width="740" height="790" alt="renameHarmonyFolders_input" src="https://github.com/user-attachments/assets/6f9032d4-fe3b-4236-810c-af200fb8747c" />
 
 &emsp;
 
@@ -12,6 +12,8 @@ The user-given platenames for these folders are in an .xml file inside of each f
 This package is a Python script to rename each folder from its original GUID name to the user-given platename (to make them more human-readable).
 
 _Note: Renaming the folders does not allow these data to be read back into Harmony using 'Read Archive'. Folders must be renamed to their original GUID name before trying 'Read Archive'._
+
+<img width="640" height="270" alt="renameHarmonyFolders_output" src="https://github.com/user-attachments/assets/2c842326-5823-4f7d-bbdf-e64f759beb11" />
 
 ______________________________________________________________________________
 
@@ -52,3 +54,34 @@ ______________________________________________________________________________
 &emsp;&emsp;&emsp; The location and name of the output file is given in the Terminal as a printed message.
 
 8. (Run) Close the Terminal by clicking on the Terminal and pressing Enter.
+
+______________________________________________________________________________
+
+## Installation instructions (conda environment and python script)
+1. (Install) Download env.yml and renameHarmonyFolders.py or install the latest "Script_" Release to your computer.
+2. (Install) In Terminal, create necessary conda environment with ``conda env create -f full\path\to\env.yml``.
+3. (Run) Activate conda environment with ``conda activate renameHarmonyFolders``.
+4. (Run) Run python script with ``python full\path\to\renameHarmonyFolders.py``.
+5. (Run) A pop-up window will appear asking you to select the 'hs' archive folder that contains your exported images.
+
+&emsp;&emsp;&emsp; Note: It may take up to 20 seconds between the Terminal opening and the application running.
+
+6. (Run) A .csv output file is generated, matching each folder GUID to the user-given platenames in the .xml file. If desired, make changes to the 'NewPlateName" column of this .csv and save it BEFORE the next step.
+
+&emsp;&emsp;&emsp; The location and name of the output file is given in the Terminal as a printed message.
+
+7. (Run) A pop-up window will ask you to select the .csv output file. If you press 'Cancel' or close the window, the program will continue with the unedited version of the .csv file.
+8. (Run) A new pop-up window will ask if you'd like to rename the folders directly (Rename) or if you'd like to rename copies of those folders (Copy).
+9. (Run) Any issues with folders will appear in the Terminal as a printed message. Otherwise, a printed message in the Terminal will tell you that all folders were processed successfully.
+10. (Run) A .txt output file is generated with the details of the run (including folder names before and after the run).
+
+&emsp;&emsp;&emsp; The location and name of the output file is given in the Terminal as a printed message.
+
+11. (Run) Close the Terminal by clicking on the Terminal and pressing Enter.
+
+&emsp;
+
+_After you run Steps 1-3 above_, you can also turn this script into its own .exe application on your own computer with:
+1. Download the [PyInstaller](https://pyinstaller.org/en/stable/) package with ``pip install PyInstaller``.
+2. Then run ``pyinstaller --clean --onefile --name renameHarmonyFolders path\to\renameHarmonyFolders.py``. It may take a while to compile.
+3. After it is complete, you can simply double-click the renameHarmonyFolders.exe file to run the program.
