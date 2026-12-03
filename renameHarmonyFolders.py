@@ -42,7 +42,7 @@ def main():
                 # Get full folder path.
                 guidFolderPath = path.join(hsFolder, guidFolder)
                 # Get just the GUID for that folder.
-                guid = guidFolderPath.split("\\")[-1]
+                guid = guidFolderPath.replace('\\', '/').split('/')[-1]
                 # Get the name of the xml file in that GUID folder.
                 xmlGUID = guid.split("-")[0:-1]
                 xmlGUID = "-".join(xmlGUID)
@@ -137,7 +137,7 @@ def main():
         root.withdraw()
         print("\nNote: The selection window may be hidden behind other windows.\n")
         print("\tSelect the .csv file with the platenames.\n")
-        plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.")
+        plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.", filetypes=[("CSV File", ".csv")])
         if plateNames == "":
             print(f"No .csv file selected. Using the default output file from the previous step...")
             plateNames = path.join(hsFolder, outputPlateNames)
@@ -151,7 +151,7 @@ def main():
         root = tk.Tk()
         print("\nNote: The selection window may be hidden behind other windows.\n")
         root.title("Rename folder(s) directly or create renamed copy?")
-        root.geometry("680x200")
+        root.geometry("800x200")
         for col in range(3):
             root.columnconfigure(col, weight=1)
 
@@ -216,8 +216,8 @@ def main():
                 # Get the xml file path from the .csv file.
                 xmlPath = folder.FilePath
                 # Get the old folder path from the xml file path.
-                oldFolder = xmlPath.split('\\')[:-1]
-                oldFolderName = "\\".join(oldFolder)
+                oldFolder = xmlPath.replace('\\', '/').split('/')[:-1]
+                oldFolderName = "/".join(oldFolder)
                 # Get the absolute paths for the old and new folders and fix any weirdness.
                 OFNpath = Path(oldFolderName).resolve()
                 print(f"\tSkipping folder {OFNpath} because no new platename was provided.")
@@ -226,11 +226,11 @@ def main():
                 # Get the xml file path from the .csv file.
                 xmlPath = folder.FilePath
                 # Get the old folder path from the xml file path.
-                oldFolder = xmlPath.split('\\')[:-1]
-                oldFolderName = "\\".join(oldFolder)
+                oldFolder = xmlPath.replace('\\', '/').split('/')[:-1]
+                oldFolderName = "/".join(oldFolder)
                 # Get the new folder path from the old folder path and the new plate name from the .csv file.
                 newFolder = oldFolder[:-1]
-                newFolderName = "\\".join(newFolder)
+                newFolderName = "/".join(newFolder)
                 newFolderName = path.join(newFolderName, folder.NewPlateName)
 
                 # Get the absolute paths for the old and new folders and fix any weirdness.
