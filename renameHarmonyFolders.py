@@ -137,7 +137,7 @@ def main():
         root.withdraw()
         print("\nNote: The selection window may be hidden behind other windows.\n")
         print("\tSelect the .csv file with the platenames.\n")
-        plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.")
+        plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.", filetypes=[("CSV File", ".csv")])
         if plateNames == "":
             print(f"No .csv file selected. Using the default output file from the previous step...")
             plateNames = path.join(hsFolder, outputPlateNames)
