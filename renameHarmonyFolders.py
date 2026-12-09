@@ -147,6 +147,17 @@ def main():
         # Replace any NaN values with None for later.
         newData = newData.replace({np.nan: None})
 
+        if 'NewPlateName' not in newData.columns: # If the NewPlateName column does not exist in the .csv file...
+            print("Error: No NewPlateName column exists in the chosen .csv file. Using the default output file from the previous step...")
+            plateNames = path.join(hsFolder, outputPlateNames)
+            # Read the CSV file containing the plate names and file paths.
+            newData = pd.read_csv(plateNames, na_values=['', 'NaN', 'nan', 'None'], keep_default_na=True)
+            # Replace any NaN values with None for later.
+            newData = newData.replace({np.nan: None})
+        if newData['NewPlateName'].isnull().all(): # If the whole NewPlateName column is empty...
+            print("Error: No NewPlateName values exist in the .csv file so no folders will be renamed. Exiting program...")
+            sys.exit(3)
+
         # Build a GUI and allow user to specify whether they want to rename the folder directly or copy and rename the folder.
         root = tk.Tk()
         print("\nNote: The selection window may be hidden behind other windows.\n")
@@ -200,6 +211,7 @@ def main():
             print("Copying and renaming folders...")
         else:
             print("Exiting program without renaming folders...")
+            sys.exit(2)
 
         # Save printed details to a .txt file for investigation later.
         sys.stdout = open(path.join(hsFolder, outputFile), 'a', encoding='utf-8')
@@ -209,6 +221,7 @@ def main():
             print("\nCopying and renaming folders:")
         else:
             print("Exiting program without renaming folders.")
+            sys.exit(2)
 
         # Get the old and new folder paths.
         for folder in newData.itertuples(index=False): # For each folder in the set...
@@ -254,6 +267,7 @@ def main():
                             print(f"\t\tError: Folder {NFNpath_short} already exists in this directory. Skipping this folder.")
                             errorList.append(OFNpath)
                 else:
+                    sys.exit(2)
                     break
 
         # Go back to printing to the Terminal.
@@ -271,6 +285,9 @@ def main():
         print(f"\tDetails saved to {Path(path.join(hsFolder, outputFile)).resolve()}.")
 
         sys.exit(0)
+
+    except SystemExit as e:
+        print(f"\n\tProgram exited with code {e.code}.")
 
     finally:
         input("\nPress Enter to close this window...\n")
