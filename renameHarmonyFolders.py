@@ -30,11 +30,11 @@ def main():
         manualList = []
         errorList = []
 
-        print("Gathering platenames from metadata...")
+        print("Gathering plate names from metadata...")
         # Save printed details to a .txt file for investigation later.
         outputFile = "RenameHarmonyFolders_output_" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".txt"
         sys.stdout = open(path.join(hsFolder, outputFile), 'w', encoding='utf-8')
-        print("Gathering platename metadata from:")
+        print("Gathering plate name metadata from:")
 
         # Get all the plate names from the .xml file for each GUID folder.
         for guidFolder in listdir(hsFolder): # For each guidFolder in the hs directory...
@@ -59,7 +59,7 @@ def main():
                     dataList = pd.concat([dataList, newRow], ignore_index=True)
                     nameList.append(plateName)
                 else: # If that .xml file is not in the folder...
-                    print(f"\t\tError: Metadata .xml file not found in this folder. User will need to input a platename for this folder manually.")
+                    print(f"\t\tError: Metadata .xml file not found in this folder. User will need to input a plate name for this folder manually.")
                     # Add the .xml file path, GUID, and original plate name (none) to the data list.
                     newRow = pd.DataFrame({'FilePath': path.join(guidFolderPath, xmlGUIDfilename), 'GUID': guid, 'OrigPlateName': None}, index=[0])
                     # Append each GUID folder to the final data list.
@@ -73,7 +73,7 @@ def main():
             uNameIdx = [i for i, x in enumerate(nameList) if x == uName]
 
             if len(uNameIdx) > 1: # If there are multiple plates with that plate name...
-                print(f"\n\tMultiple plates found with platename {uName}.")
+                print(f"\n\tMultiple plates found with plate name {uName}.")
                 print("\t\tAdjusting plate names to include time information...")
                 timeList = []
 
@@ -136,8 +136,8 @@ def main():
         root = tk.Tk()
         root.withdraw()
         print("\nNote: The selection window may be hidden behind other windows.\n")
-        print("\tSelect the .csv file with the platenames.\n")
-        plateNames = filedialog.askopenfilename(title="Select the .csv file with the platenames.", filetypes=[("CSV File", ".csv")])
+        print("\tSelect the .csv file with the plate names.\n")
+        plateNames = filedialog.askopenfilename(title="Select the .csv file with the plate names.", filetypes=[("CSV File", ".csv")])
         if plateNames == "":
             print(f"No .csv file selected. Using the default output file from the previous step...")
             plateNames = path.join(hsFolder, outputPlateNames)
@@ -146,6 +146,17 @@ def main():
         newData = pd.read_csv(plateNames, na_values=['', 'NaN', 'nan', 'None'], keep_default_na=True)
         # Replace any NaN values with None for later.
         newData = newData.replace({np.nan: None})
+
+        if 'NewPlateName' not in newData.columns: # If the NewPlateName column does not exist in the .csv file...
+            print("Error: No NewPlateName column exists in the chosen .csv file. Using the default output file from the previous step...")
+            plateNames = path.join(hsFolder, outputPlateNames)
+            # Read the CSV file containing the plate names and file paths.
+            newData = pd.read_csv(plateNames, na_values=['', 'NaN', 'nan', 'None'], keep_default_na=True)
+            # Replace any NaN values with None for later.
+            newData = newData.replace({np.nan: None})
+        if newData['NewPlateName'].isnull().all(): # If the whole NewPlateName column is empty...
+            print("Error: No NewPlateName values exist in the .csv file so no folders will be renamed. Exiting program...")
+            sys.exit(3)
 
         # Build a GUI and allow user to specify whether they want to rename the folder directly or copy and rename the folder.
         root = tk.Tk()
@@ -200,6 +211,7 @@ def main():
             print("Copying and renaming folders...")
         else:
             print("Exiting program without renaming folders...")
+            sys.exit(2)
 
         # Save printed details to a .txt file for investigation later.
         sys.stdout = open(path.join(hsFolder, outputFile), 'a', encoding='utf-8')
@@ -209,10 +221,11 @@ def main():
             print("\nCopying and renaming folders:")
         else:
             print("Exiting program without renaming folders.")
+            sys.exit(2)
 
         # Get the old and new folder paths.
         for folder in newData.itertuples(index=False): # For each folder in the set...
-            if folder.NewPlateName is None: # If the user did not input a new platename for this folder...
+            if folder.NewPlateName is None: # If the user did not input a new plate name for this folder...
                 # Get the xml file path from the .csv file.
                 xmlPath = folder.FilePath
                 # Get the old folder path from the xml file path.
@@ -220,7 +233,7 @@ def main():
                 oldFolderName = "/".join(oldFolder)
                 # Get the absolute paths for the old and new folders and fix any weirdness.
                 OFNpath = Path(oldFolderName).resolve()
-                print(f"\tSkipping folder {OFNpath} because no new platename was provided.")
+                print(f"\tSkipping folder {OFNpath} because no new plate name was provided.")
                 errorList.append(OFNpath)
             else:
                 # Get the xml file path from the .csv file.
@@ -254,6 +267,7 @@ def main():
                             print(f"\t\tError: Folder {NFNpath_short} already exists in this directory. Skipping this folder.")
                             errorList.append(OFNpath)
                 else:
+                    sys.exit(2)
                     break
 
         # Go back to printing to the Terminal.
@@ -271,6 +285,9 @@ def main():
         print(f"\tDetails saved to {Path(path.join(hsFolder, outputFile)).resolve()}.")
 
         sys.exit(0)
+
+    except SystemExit as e:
+        print(f"\n\tProgram exited with code {e.code}.")
 
     finally:
         input("\nPress Enter to close this window...\n")
