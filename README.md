@@ -87,3 +87,12 @@ _After you run Steps 1-3 above_, you can also turn this script into its own .exe
 1. Download the [PyInstaller](https://pyinstaller.org/en/stable/) package with ``pip install PyInstaller``.
 2. Then run ``pyinstaller --clean --onefile --name renameHarmonyFolders path\to\renameHarmonyFolders.py``. It may take a while to compile.
 3. After it is complete, you can simply double-click the renameHarmonyFolders.exe file to run the program.
+
+______________________________________________________________________________
+
+## Troubleshooting
+Interpreting ``sys.exit`` codes:
+&emsp;&emsp;&emsp; 0: Code ran successfully.
+&emsp;&emsp;&emsp; 1: Error caused by not choosing an 'hs' Archive folder.
+&emsp;&emsp;&emsp; 2: Error caused by not choosing either 'Rename' or 'Copy'.
+&emsp;&emsp;&emsp; 3: Error caused by choosing a .csv file where the whole NewPlateName column is ``None``. No files will be renamed.
