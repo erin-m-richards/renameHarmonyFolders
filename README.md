@@ -13,6 +13,8 @@ This package is a Python script to rename each folder from its original GUID nam
 
 _Note: Renaming the folders does not allow these data to be read back into Harmony using 'Read Archive'. Folders must be renamed to their original GUID name before trying 'Read Archive'._
 
+&emsp;&emsp; Restoration of the original GUID folder names can be done using another Python script [restoreHarmonyFolders](https://github.com/erin-m-richards/restoreHarmonyFolders/).
+
 <img width="640" height="270" alt="renameHarmonyFolders_output" src="https://github.com/user-attachments/assets/2c842326-5823-4f7d-bbdf-e64f759beb11" />
 
 ______________________________________________________________________________
